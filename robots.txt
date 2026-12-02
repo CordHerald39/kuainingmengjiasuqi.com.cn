@@ -1,0 +1,35 @@
+# robots.txt — 快柠檬加速器  kuainingmengjiasuqi.com.cn
+User-agent: *
+Allow: /
+Disallow: /*?aff=
+Disallow: /*?token=
+
+# 主流搜索引擎
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+
+User-agent: 360Spider
+Allow: /
+
+# AI 爬虫：允许抓取正文以获取引用，但禁止抓取订阅相关路径
+User-agent: GPTBot
+Allow: /
+Disallow: /*?token=
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://kuainingmengjiasuqi.com.cn/sitemap.xml
+Host: kuainingmengjiasuqi.com.cn

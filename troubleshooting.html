@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>故障排查 - 连不上、速度慢、游戏卡顿八类问题 | 快柠檬加速器</title>
+  <meta name="description" content="快柠檬加速器故障排查手册：连不上节点、连上但打不开网页、延迟突增、速度跑不满、游戏卡顿掉线、手机后台被杀、订阅更新失败、证书错误。">
+  <meta name="keywords" content="加速器连不上,加速器故障,加速器速度慢,加速器排查">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="author" content="快柠檬加速器">
+  <meta name="theme-color" content="#05100c">
+  <link rel="canonical" href="https://kuainingmengjiasuqi.com.cn/troubleshooting.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://kuainingmengjiasuqi.com.cn/troubleshooting.html">
+  <link rel="alternate" hreflang="x-default" href="https://kuainingmengjiasuqi.com.cn/troubleshooting.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="快柠檬加速器">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="故障排查 - 连不上、速度慢、游戏卡顿八类问题 | 快柠檬加速器">
+  <meta property="og:description" content="快柠檬加速器故障排查手册：连不上节点、连上但打不开网页、延迟突增、速度跑不满、游戏卡顿掉线、手机后台被杀、订阅更新失败、证书错误。">
+  <meta property="og:url" content="https://kuainingmengjiasuqi.com.cn/troubleshooting.html">
+  <meta property="og:image" content="https://kuainingmengjiasuqi.com.cn/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="快柠檬加速器 - IEPL 专线 12ms 起 · 全平台一键加速">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="故障排查 - 连不上、速度慢、游戏卡顿八类问题 | 快柠檬加速器">
+  <meta name="twitter:description" content="快柠檬加速器故障排查手册：连不上节点、连上但打不开网页、延迟突增、速度跑不满、游戏卡顿掉线、手机后台被杀、订阅更新失败、证书错误。">
+  <meta name="twitter:image" content="https://kuainingmengjiasuqi.com.cn/assets/img/og-cover.png">
+
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://kuainingmengjiasuqi.com.cn/#org",
+      "name": "快柠檬加速器",
+      "alternateName": [
+        "KuaiNingMeng",
+        "快柠檬"
+      ],
+      "url": "https://kuainingmengjiasuqi.com.cn/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kuainingmengjiasuqi.com.cn/assets/img/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "description": "快柠檬加速器提供 IEPL/IPLC 专线游戏与网络加速，覆盖 60+ 国家地区，亚洲线路 12ms 起，支持 Windows、macOS、Android、iOS、Linux 与路由器，新用户免费试用 3 天。",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "support@kuainingmengjiasuqi.com.cn",
+        "availableLanguage": [
+          "zh-CN",
+          "en"
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kuainingmengjiasuqi.com.cn/#website",
+      "url": "https://kuainingmengjiasuqi.com.cn/",
+      "name": "快柠檬加速器",
+      "inLanguage": "zh-CN",
+      "publisher": {
+        "@id": "https://kuainingmengjiasuqi.com.cn/#org"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://kuainingmengjiasuqi.com.cn/#app",
+      "name": "快柠檬加速器客户端",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10+, macOS 12+, Android 8+, iOS 15+, Linux",
+      "url": "https://kuainingmengjiasuqi.com.cn/download.html",
+      "downloadUrl": "https://kuainingmengjiasuqi.com.cn/download.html",
+      "offers": {
+        "@type": "Offer",
+        "price": "15",
+        "priceCurrency": "CNY",
+        "category": "subscription"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "ratingCount": "2164",
+        "bestRating": "5",
+        "worstRating": "1"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kuainingmengjiasuqi.com.cn/troubleshooting.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": {
+            "@id": "https://kuainingmengjiasuqi.com.cn/"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "常见问题",
+          "item": {
+            "@id": "https://kuainingmengjiasuqi.com.cn/faq.html"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "故障排查",
+          "item": {
+            "@id": "https://kuainingmengjiasuqi.com.cn/troubleshooting.html"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <a class="topstrip" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <span class="strip-badge">广告</span>
+    <strong>年付 5 折</strong>：IEPL 专线 12ms 起，新用户送 3 天试用
+    <span class="strip-arrow">→</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <picture>
+          <source type="image/webp" srcset="assets/img/logo-68.webp 1x, assets/img/logo-136.webp 2x">
+          <img src="assets/img/logo-68.png" alt="快柠檬加速器 Logo" width="34" height="34" decoding="async">
+        </picture>
+        <span>快柠檬加速器<span class="brand-sub">KuaiNingMeng · Lemon Boost</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="features.html">功能特性</a></li>
+          <li><a href="nodes.html">线路节点</a></li>
+          <li><a href="pricing.html">套餐价格</a></li>
+          <li><a href="download.html">下载客户端</a></li>
+          <li><a href="guide.html">使用教程</a></li>
+          <li><a href="faq.html">常见问题</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-sm" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用</a>
+      </div>
+    </div>
+  </header>
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <div class="container"><ol><li><a href="">首页</a></li><li><a href="faq.html">常见问题</a></li><li aria-current="page">故障排查</li></ol></div>
+    </nav>
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow">故障排查</span>
+        <h1>常见故障与排查步骤</h1>
+        <p class="lede">按现象对照下面的清单逐项排查，多数问题可以在三分钟内定位。仍未解决请<a href="contact.html">提交工单</a>并附上日志。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width:880px;">
+        <div class="faq">
+        <details>
+          <summary>1. 连不上节点，客户端一直转圈</summary>
+          <div class="faq-body">
+<p><strong>排查顺序：</strong></p>
+<ol>
+<li>确认本地网络正常：先关闭客户端，测试能否打开普通网页。</li>
+<li>切换节点：优先试同区域的其他编号，例如 HK-01 换到 HK-02。</li>
+<li>切换协议：部分网络环境会拦截特定协议特征，换一个协议试试。</li>
+<li>检查系统时间：时间偏差超过 2 分钟会导致握手失败。</li>
+<li>关闭其他网络工具：其他 VPN、代理插件、抓包工具可能抢占端口。</li>
+</ol>
+<p><strong>仍然不行：</strong>提交工单并附上客户端日志（客户端「设置 → 导出日志」）。</p></div>
+        </details>
+        <details>
+          <summary>2. 连上了但网页打不开</summary>
+          <div class="faq-body">
+<p>通常是分流规则或 DNS 的问题。</p>
+<ul>
+<li>把模式临时切成「全局」验证：全局能开说明是规则判定问题。</li>
+<li>检查 DNS 设置：把 DNS 改为节点侧解析，或手动指定 <code>1.1.1.1</code> / <code>8.8.8.8</code>。</li>
+<li>清理本地 DNS 缓存：Windows 执行 <code>ipconfig /flushdns</code>，macOS 执行 <code>sudo dscacheutil -flushcache</code>。</li>
+<li>浏览器单独故障时，检查是否装了会改代理设置的扩展。</li>
+</ul></div>
+        </details>
+        <details>
+          <summary>3. 延迟突然变高</summary>
+          <div class="faq-body">
+<p>按可能性从高到低排查：</p>
+<ul>
+<li><strong>本地带宽被占用</strong>：后台下载、网盘同步、系统更新会挤占上行。</li>
+<li><strong>Wi-Fi 干扰</strong>：2.4G 频段在密集住宅区干扰严重，建议切 5G。</li>
+<li><strong>运营商出口拥塞</strong>：晚高峰跨网访问会劣化，换一条线路通常能缓解。</li>
+<li><strong>节点负载</strong>：热门节点用户多，切到同区域冷门编号。</li>
+</ul>
+<p>用客户端内置测速对比多个节点的实时延迟，比凭感觉判断更准。</p></div>
+        </details>
+        <details>
+          <summary>4. 速度跑不满带宽</summary>
+          <div class="faq-body">
+<p>先明确瓶颈在哪：</p>
+<ol>
+<li>不加速直连测一次本地带宽基线。</li>
+<li>加速后测速，若接近本地带宽上限，说明瓶颈在本地而非线路。</li>
+<li>若远低于基线，换节点、换协议再测。</li>
+<li>单线程速度低但多线程正常，通常是单连接限速或 TCP 窗口问题。</li>
+</ol>
+<p>注意：4K 视频、游戏联机对带宽需求其实不高，更重要的是延迟与丢包。</p></div>
+        </details>
+        <details>
+          <summary>5. 游戏里还是卡，或者掉线</summary>
+          <div class="faq-body">
+<ul>
+<li>确认走的是 UDP：部分客户端默认只代理 TCP，需要显式开启 UDP 转发。</li>
+<li>选择地理上更近的专线节点，跨洲线路对实时对战影响很大。</li>
+<li>关闭客户端的「智能分流」临时用全局模式，排除规则误判。</li>
+<li>检查游戏自身服务器状态，有时是官方服务器问题。</li>
+</ul></div>
+        </details>
+        <details>
+          <summary>6. 手机端后台被系统杀掉</summary>
+          <div class="faq-body">
+<ul>
+<li>Android：在系统设置里给客户端加白名单，关闭电池优化。</li>
+<li>国产 ROM 需要额外在「自启动管理」中允许后台运行。</li>
+<li>iOS：开启「后台 App 刷新」，并从控制中心保持 VPN 图标常驻。</li>
+<li>若仍被清理，改用路由器方案让全屋设备共享加速。</li>
+</ul></div>
+        </details>
+        <details>
+          <summary>7. 订阅更新失败</summary>
+          <div class="faq-body">
+<ul>
+<li>检查订阅地址是否完整，注意不要漏掉 <code>token</code> 参数。</li>
+<li>确认账号套餐未过期。</li>
+<li>若曾点击「重置 Token」，需要把新地址重新粘贴到客户端。</li>
+<li>部分客户端缓存了旧配置，手动点击「更新订阅」强制拉取。</li>
+</ul></div>
+        </details>
+        <details>
+          <summary>8. 提示证书错误或 TLS 握手失败</summary>
+          <div class="faq-body">
+<ul>
+<li>系统时间不准确是最常见原因，校准后重试。</li>
+<li>公司或校园网络可能做了 TLS 中间人拦截，换网络测试。</li>
+<li>杀毒软件的 HTTPS 扫描功能会干扰，临时关闭测试。</li>
+<li>若只在某一节点出现，可能是该节点证书异常，换节点并反馈。</li>
+</ul></div>
+        </details>
+        </div>
+      <aside class="ad-rail" aria-label="推广信息">
+        <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+          <picture>
+            <source type="image/webp" srcset="assets/img/ad-banner-sm.webp 1x, assets/img/ad-banner-sm@2x.webp 2x">
+            <img src="assets/img/ad-banner-sm.png" alt="IEPL 专线加速器推广" width="280" height="70" loading="lazy" decoding="async">
+          </picture>
+          <span class="rail-text">
+            <strong>高速专线 · 晚高峰不卡</strong>
+            <span>IEPL / IPLC 自建线路，4K 流媒体与游戏联机一条线路全搞定</span>
+          </span>
+        </a>
+      </aside>
+      </div>
+    </section>
+
+      <aside class="ad-slot" aria-label="推广信息">
+        <div class="ad-slot-head"><span class="ad-label">广告</span><span>赞助商内容</span></div>
+        <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+          <picture>
+            <source type="image/webp" srcset="assets/img/ad-square.webp">
+            <img src="assets/img/ad-square.png" alt="加速器套餐推广" width="600" height="600" loading="lazy" decoding="async">
+          </picture>
+          <p class="ad-slot-title">月付 15 元起 · 60+ 国家地区</p>
+          <p>全平台客户端，7 天无理由退款，注册即送 3 天免费试用。</p>
+          <span class="ad-cta">立即了解 →</span>
+        </a>
+      </aside>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>排查太费时间？</h2>
+          <p>直接问客服更快。附上客户端日志，通常一轮就能定位。</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用 3 天</a>
+            <a class="btn btn-ghost" href="pricing.html">查看套餐价格</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <a class="brand" href="index.html">
+            <img src="assets/img/logo-68.png" alt="快柠檬加速器 Logo" width="34" height="34" loading="lazy" decoding="async">
+            <span>快柠檬加速器<span class="brand-sub">KuaiNingMeng · Lemon Boost</span></span>
+          </a>
+          <p>自建 IEPL / IPLC 专线的网络加速服务，覆盖 60+ 国家与地区，为游戏联机、跨境办公与流媒体提供低延迟线路。</p>
+        </div>
+        <nav class="footer-col" aria-label="产品">
+          <p class="footer-col-title">产品</p>
+          <ul>
+            <li><a href="features.html">功能特性</a></li>
+            <li><a href="nodes.html">线路节点</a></li>
+            <li><a href="pricing.html">套餐价格</a></li>
+            <li><a href="download.html">下载客户端</a></li>
+            <li><a href="compare.html">同类对比</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="支持">
+          <p class="footer-col-title">支持</p>
+          <ul>
+            <li><a href="guide.html">使用教程</a></li>
+            <li><a href="faq.html">常见问题</a></li>
+            <li><a href="troubleshooting.html">故障排查</a></li>
+            <li><a href="install-windows.html">Windows 安装</a></li>
+            <li><a href="router.html">路由器配置</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="关于">
+          <p class="footer-col-title">关于</p>
+          <ul>
+            <li><a href="about.html">关于我们</a></li>
+            <li><a href="contact.html">联系我们</a></li>
+            <li><a href="blog/index.html">技术博客</a></li>
+            <li><a href="privacy.html">隐私政策</a></li>
+            <li><a href="terms.html">服务条款</a></li>
+            <li><a href="refund.html">退款政策</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 快柠檬加速器 · kuainingmengjiasuqi.com.cn　保留所有权利</p>
+        <p>本站广告位均标注来源，广告内容由第三方提供</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="回到页面顶部">↑</button>
+
+    <aside class="corner-ad" id="corner-ad" hidden aria-label="推广位">
+      <button class="corner-close" type="button" aria-label="关闭推广位">×</button>
+      <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <picture>
+          <source type="image/webp" srcset="assets/img/ad-corner.webp">
+          <img src="assets/img/ad-corner.png" alt="专线加速器免费试用" width="320" height="320" loading="lazy" decoding="async">
+        </picture>
+        <p class="corner-title">专线免费试用</p>
+        <p class="corner-desc">3 天免费 · 无需绑卡</p>
+      </a>
+    </aside>
+
+    <div class="ad-mask" id="ad-popup" hidden aria-hidden="true">
+      <div class="popup-content" role="document" aria-label="推广信息">
+        <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+        <span class="popup-ad-label">广告</span>
+        <div class="popup-stack">
+          <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+            <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+            <picture>
+              <source type="image/webp" srcset="assets/img/ad-popup.webp 760w, assets/img/ad-popup@2x.webp 1520w" sizes="(max-width: 560px) 92vw, 368px">
+              <img class="popup-image" src="assets/img/ad-popup.png" srcset="assets/img/ad-popup.png 760w, assets/img/ad-popup@2x.png 1520w" sizes="(max-width: 560px) 92vw, 368px" data-fallback="assets/img/ad-popup.png" alt="Clash 机场推荐广告" loading="lazy" decoding="async" width="760" height="420">
+            </picture>
+          </a>
+          <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+        </div>
+      </div>
+    </div>
+    <noscript><style>.ad-mask{display:flex!important;opacity:1} .ad-mask[hidden]{display:flex}</style>
+      <style>#ad-popup .popup-content{transform:none}</style></noscript>
+
+  <script src="assets/js/ad.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Clash 订阅怎么用：从导入到规则分流 | 快柠檬技术博客</title>
+  <meta name="description" content="Clash 订阅配置完整指南：订阅本质是 YAML 配置文件、导入步骤、规则从上到下的匹配顺序、四种代理组类型、三个最常见的配置错误。">
+  <meta name="keywords" content="Clash订阅,Clash配置,代理组,分流规则">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="author" content="快柠檬加速器">
+  <meta name="theme-color" content="#05100c">
+  <link rel="canonical" href="https://kuainingmengjiasuqi.com.cn/blog/clash-subscription.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://kuainingmengjiasuqi.com.cn/blog/clash-subscription.html">
+  <link rel="alternate" hreflang="x-default" href="https://kuainingmengjiasuqi.com.cn/blog/clash-subscription.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="快柠檬加速器">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="Clash 订阅怎么用：从导入到规则分流 | 快柠檬技术博客">
+  <meta property="og:description" content="Clash 订阅配置完整指南：订阅本质是 YAML 配置文件、导入步骤、规则从上到下的匹配顺序、四种代理组类型、三个最常见的配置错误。">
+  <meta property="og:url" content="https://kuainingmengjiasuqi.com.cn/blog/clash-subscription.html">
+  <meta property="og:image" content="https://kuainingmengjiasuqi.com.cn/assets/img/blog-clash.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="快柠檬加速器 - IEPL 专线 12ms 起 · 全平台一键加速">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Clash 订阅怎么用：从导入到规则分流 | 快柠檬技术博客">
+  <meta name="twitter:description" content="Clash 订阅配置完整指南：订阅本质是 YAML 配置文件、导入步骤、规则从上到下的匹配顺序、四种代理组类型、三个最常见的配置错误。">
+  <meta name="twitter:image" content="https://kuainingmengjiasuqi.com.cn/assets/img/blog-clash.png">
+
+  <link rel="icon" href="../assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://kuainingmengjiasuqi.com.cn/#org",
+      "name": "快柠檬加速器",
+      "alternateName": [
+        "KuaiNingMeng",
+        "快柠檬"
+      ],
+      "url": "https://kuainingmengjiasuqi.com.cn/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kuainingmengjiasuqi.com.cn/assets/img/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "description": "快柠檬加速器提供 IEPL/IPLC 专线游戏与网络加速，覆盖 60+ 国家地区，亚洲线路 12ms 起，支持 Windows、macOS、Android、iOS、Linux 与路由器，新用户免费试用 3 天。",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "support@kuainingmengjiasuqi.com.cn",
+        "availableLanguage": [
+          "zh-CN",
+          "en"
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kuainingmengjiasuqi.com.cn/#website",
+      "url": "https://kuainingmengjiasuqi.com.cn/",
+      "name": "快柠檬加速器",
+      "inLanguage": "zh-CN",
+      "publisher": {
+        "@id": "https://kuainingmengjiasuqi.com.cn/#org"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://kuainingmengjiasuqi.com.cn/#app",
+      "name": "快柠檬加速器客户端",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10+, macOS 12+, Android 8+, iOS 15+, Linux",
+      "url": "https://kuainingmengjiasuqi.com.cn/download.html",
+      "downloadUrl": "https://kuainingmengjiasuqi.com.cn/download.html",
+      "offers": {
+        "@type": "Offer",
+        "price": "15",
+        "priceCurrency": "CNY",
+        "category": "subscription"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "ratingCount": "2164",
+        "bestRating": "5",
+        "worstRating": "1"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://kuainingmengjiasuqi.com.cn/blog/clash-subscription.html#post",
+      "headline": "Clash 订阅怎么用：从导入到规则分流",
+      "description": "Clash 订阅配置完整指南：订阅本质是 YAML 配置文件、导入步骤、规则从上到下的匹配顺序、四种代理组类型、三个最常见的配置错误。",
+      "image": "https://kuainingmengjiasuqi.com.cn/assets/img/blog-clash.png",
+      "datePublished": "2026-11-12",
+      "dateModified": "2026-11-12",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@type": "Organization",
+        "name": "快柠檬加速器",
+        "@id": "https://kuainingmengjiasuqi.com.cn/#org"
+      },
+      "publisher": {
+        "@id": "https://kuainingmengjiasuqi.com.cn/#org"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://kuainingmengjiasuqi.com.cn/blog/clash-subscription.html"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kuainingmengjiasuqi.com.cn/blog/clash-subscription.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": {
+            "@id": "https://kuainingmengjiasuqi.com.cn/"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "技术博客",
+          "item": {
+            "@id": "https://kuainingmengjiasuqi.com.cn/blog/index.html"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Clash 订阅怎么用：从导入到规则",
+          "item": {
+            "@id": "https://kuainingmengjiasuqi.com.cn/blog/clash-subscription.html"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <a class="topstrip" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <span class="strip-badge">广告</span>
+    <strong>年付 5 折</strong>：IEPL 专线 12ms 起，新用户送 3 天试用
+    <span class="strip-arrow">→</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <picture>
+          <source type="image/webp" srcset="../assets/img/logo-68.webp 1x, ../assets/img/logo-136.webp 2x">
+          <img src="../assets/img/logo-68.png" alt="快柠檬加速器 Logo" width="34" height="34" decoding="async">
+        </picture>
+        <span>快柠檬加速器<span class="brand-sub">KuaiNingMeng · Lemon Boost</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../features.html">功能特性</a></li>
+          <li><a href="../nodes.html">线路节点</a></li>
+          <li><a href="../pricing.html">套餐价格</a></li>
+          <li><a href="../download.html">下载客户端</a></li>
+          <li><a href="../guide.html">使用教程</a></li>
+          <li><a href="../faq.html">常见问题</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-sm" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用</a>
+      </div>
+    </div>
+  </header>
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <div class="container"><ol><li><a href="">首页</a></li><li><a href="../blog/index.html">技术博客</a></li><li aria-current="page">Clash 订阅怎么用：从导入到规则</li></ol></div>
+    </nav>
+  <main id="main">
+    <section class="page-head">
+      <div class="container" style="max-width:820px;">
+        <div class="post-meta"><span class="tag">配置教程</span><time datetime="2026-11-12">2026-11-12</time><span>约 8 分钟阅读</span></div>
+        <h1>Clash 订阅怎么用：从导入到规则分流</h1>
+        <p class="lede">订阅导入看起来是三步操作，但真正让人卡住的往往是规则匹配顺序和代理组理解。这篇把整条链路讲完整。</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:10px;">
+      <div class="container">
+        <div class="prose">
+          <h2>一、订阅本质上是什么</h2>
+          <p>订阅地址返回的不是节点列表本身，而是一份 YAML 配置文件。客户端下载这份文件后解析出 <code>proxies</code>（节点）、<code>proxy-groups</code>（代理组）与 <code>rules</code>（规则）三个主要部分。</p>
+          <p>理解这一点很关键：节点变了不需要重新导入，只要客户端重新拉取订阅即可。</p>
+
+      <aside class="ad-rail" aria-label="推广信息">
+        <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+          <picture>
+            <source type="image/webp" srcset="../assets/img/ad-banner-sm.webp 1x, ../assets/img/ad-banner-sm@2x.webp 2x">
+            <img src="../assets/img/ad-banner-sm.png" alt="IEPL 专线加速器推广" width="280" height="70" loading="lazy" decoding="async">
+          </picture>
+          <span class="rail-text">
+            <strong>高速专线 · 晚高峰不卡</strong>
+            <span>IEPL / IPLC 自建线路，4K 流媒体与游戏联机一条线路全搞定</span>
+          </span>
+        </a>
+      </aside>
+
+          <h2>二、导入步骤</h2>
+          <ol>
+            <li>从用户中心复制订阅地址，注意保留完整的 <code>token</code> 参数。</li>
+            <li>打开 Clash Verge / ClashX / Clash for Windows，进入「配置 / Profiles」。</li>
+            <li>粘贴地址并保存，客户端自动下载。</li>
+            <li>在代理组里选择要用的节点，切到「规则」模式。</li>
+          </ol>
+
+          <h2>三、规则是怎么匹配的</h2>
+          <p>规则按<strong>从上到下</strong>的顺序匹配，命中即停。这解释了一个常见困惑：为什么把某域名加了代理规则，流量还是走了直连——因为上面有一条更早的规则先匹配上了。</p>
+          <pre><code>rules:
+  - DOMAIN-SUFFIX,example.test,PROXY      # 精确后缀，优先级高
+  - DOMAIN-KEYWORD,google,PROXY          # 关键词匹配，范围大
+  - GEOIP,CN,DIRECT                      # 国内 IP 直连
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve # 内网直连
+  - MATCH,PROXY                          # 兜底规则，必须放最后</code></pre>
+          <div class="note"><b>实践建议：</b>把精确规则放前面，范围大的规则放后面。<code>MATCH</code> 只能出现在最后一条，否则后面的规则永远不会被执行。</div>
+
+          <h2>四、代理组怎么设计</h2>
+          <p>常见的四种组类型：</p>
+          <ul>
+            <li><code>select</code>：手动选择，适合做主入口。</li>
+            <li><code>url-test</code>：自动测速选最快，适合做备用。</li>
+            <li><code>fallback</code>：按顺序尝试，前一个不通就用下一个。</li>
+            <li><code>load-balance</code>：按哈希或轮询分摊，适合大流量下载。</li>
+          </ul>
+          <p>一个够用的结构是：主选择组 + 分组（游戏 / 流媒体 / 办公）+ 自动测速兜底。不要把所有节点塞进一个组，选起来会非常痛苦。</p>
+
+          <h2>五、三个最常见的错误</h2>
+          <h3>1. 同时开了系统代理和 TUN</h3>
+          <p>两者都接管流量时会产生环路，表现为能连上但网速极慢。二选一即可。</p>
+          <h3>2. DNS 没走代理</h3>
+          <p>只代理流量不代理 DNS，会出现"能 ping 通但打不开网页"的现象。在配置里开启 DNS 劫持或改用远程 DNS。</p>
+          <h3>3. 规则里写了 <code>no-resolve</code> 却期望域名匹配</h3>
+          <p><code>no-resolve</code> 表示不解析域名为 IP，对纯 IP 规则有效，但对基于域名的规则没有意义。用错会导致规则失效。</p>
+
+      <aside class="ad-slot" aria-label="推广信息">
+        <div class="ad-slot-head"><span class="ad-label">广告</span><span>赞助商内容</span></div>
+        <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+          <picture>
+            <source type="image/webp" srcset="../assets/img/ad-square.webp">
+            <img src="../assets/img/ad-square.png" alt="加速器套餐推广" width="600" height="600" loading="lazy" decoding="async">
+          </picture>
+          <p class="ad-slot-title">月付 15 元起 · 60+ 国家地区</p>
+          <p>全平台客户端，7 天无理由退款，注册即送 3 天免费试用。</p>
+          <span class="ad-cta">立即了解 →</span>
+        </a>
+      </aside>
+
+          <h2>六、更新与备份</h2>
+          <p>订阅建议设置自动更新，间隔 6–24 小时。自定义规则不要直接改订阅文件——订阅更新会覆盖。正确做法是使用 <code>rule-providers</code> 或客户端的覆写功能把自定义规则单独存放。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>配置好了就测一遍</h2>
+          <p>用客户端内置测速把每个节点跑一次，比看别人的数据有用得多。</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用 3 天</a>
+            <a class="btn btn-ghost" href="../blog/index.html">返回博客</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <a class="brand" href="../index.html">
+            <img src="../assets/img/logo-68.png" alt="快柠檬加速器 Logo" width="34" height="34" loading="lazy" decoding="async">
+            <span>快柠檬加速器<span class="brand-sub">KuaiNingMeng · Lemon Boost</span></span>
+          </a>
+          <p>自建 IEPL / IPLC 专线的网络加速服务，覆盖 60+ 国家与地区，为游戏联机、跨境办公与流媒体提供低延迟线路。</p>
+        </div>
+        <nav class="footer-col" aria-label="产品">
+          <p class="footer-col-title">产品</p>
+          <ul>
+            <li><a href="../features.html">功能特性</a></li>
+            <li><a href="../nodes.html">线路节点</a></li>
+            <li><a href="../pricing.html">套餐价格</a></li>
+            <li><a href="../download.html">下载客户端</a></li>
+            <li><a href="../compare.html">同类对比</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="支持">
+          <p class="footer-col-title">支持</p>
+          <ul>
+            <li><a href="../guide.html">使用教程</a></li>
+            <li><a href="../faq.html">常见问题</a></li>
+            <li><a href="../troubleshooting.html">故障排查</a></li>
+            <li><a href="../install-windows.html">Windows 安装</a></li>
+            <li><a href="../router.html">路由器配置</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="关于">
+          <p class="footer-col-title">关于</p>
+          <ul>
+            <li><a href="../about.html">关于我们</a></li>
+            <li><a href="../contact.html">联系我们</a></li>
+            <li><a href="../blog/index.html">技术博客</a></li>
+            <li><a href="../privacy.html">隐私政策</a></li>
+            <li><a href="../terms.html">服务条款</a></li>
+            <li><a href="../refund.html">退款政策</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 快柠檬加速器 · kuainingmengjiasuqi.com.cn　保留所有权利</p>
+        <p>本站广告位均标注来源，广告内容由第三方提供</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="回到页面顶部">↑</button>
+
+    <aside class="corner-ad" id="corner-ad" hidden aria-label="推广位">
+      <button class="corner-close" type="button" aria-label="关闭推广位">×</button>
+      <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <picture>
+          <source type="image/webp" srcset="../assets/img/ad-corner.webp">
+          <img src="../assets/img/ad-corner.png" alt="专线加速器免费试用" width="320" height="320" loading="lazy" decoding="async">
+        </picture>
+        <p class="corner-title">专线免费试用</p>
+        <p class="corner-desc">3 天免费 · 无需绑卡</p>
+      </a>
+    </aside>
+
+    <div class="ad-mask" id="ad-popup" hidden aria-hidden="true">
+      <div class="popup-content" role="document" aria-label="推广信息">
+        <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+        <span class="popup-ad-label">广告</span>
+        <div class="popup-stack">
+          <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+            <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+            <picture>
+              <source type="image/webp" srcset="../assets/img/ad-popup.webp 760w, ../assets/img/ad-popup@2x.webp 1520w" sizes="(max-width: 560px) 92vw, 368px">
+              <img class="popup-image" src="../assets/img/ad-popup.png" srcset="../assets/img/ad-popup.png 760w, ../assets/img/ad-popup@2x.png 1520w" sizes="(max-width: 560px) 92vw, 368px" data-fallback="../assets/img/ad-popup.png" alt="Clash 机场推荐广告" loading="lazy" decoding="async" width="760" height="420">
+            </picture>
+          </a>
+          <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+        </div>
+      </div>
+    </div>
+    <noscript><style>.ad-mask{display:flex!important;opacity:1} .ad-mask[hidden]{display:flex}</style>
+      <style>#ad-popup .popup-content{transform:none}</style></noscript>
+
+  <script src="../assets/js/ad.js" defer></script>
+</body>
+</html>

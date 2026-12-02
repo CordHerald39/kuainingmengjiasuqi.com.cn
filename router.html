@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>路由器配置教程 - 完整步骤与注意事项 | 快柠檬加速器</title>
+  <meta name="description" content="快柠檬加速器路由器配置教程：OpenWrt + OpenClash、爱快软路由、群晖 Docker 三种方案，含分流策略建议与硬件性能对照表。">
+  <meta name="keywords" content="路由器加速器配置,OpenWrt Clash,软路由加速,全屋加速">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="author" content="快柠檬加速器">
+  <meta name="theme-color" content="#05100c">
+  <link rel="canonical" href="https://kuainingmengjiasuqi.com.cn/router.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://kuainingmengjiasuqi.com.cn/router.html">
+  <link rel="alternate" hreflang="x-default" href="https://kuainingmengjiasuqi.com.cn/router.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="快柠檬加速器">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="路由器配置教程 - 完整步骤与注意事项 | 快柠檬加速器">
+  <meta property="og:description" content="快柠檬加速器路由器配置教程：OpenWrt + OpenClash、爱快软路由、群晖 Docker 三种方案，含分流策略建议与硬件性能对照表。">
+  <meta property="og:url" content="https://kuainingmengjiasuqi.com.cn/router.html">
+  <meta property="og:image" content="https://kuainingmengjiasuqi.com.cn/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="快柠檬加速器 - IEPL 专线 12ms 起 · 全平台一键加速">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="路由器配置教程 - 完整步骤与注意事项 | 快柠檬加速器">
+  <meta name="twitter:description" content="快柠檬加速器路由器配置教程：OpenWrt + OpenClash、爱快软路由、群晖 Docker 三种方案，含分流策略建议与硬件性能对照表。">
+  <meta name="twitter:image" content="https://kuainingmengjiasuqi.com.cn/assets/img/og-cover.png">
+
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://kuainingmengjiasuqi.com.cn/#org",
+      "name": "快柠檬加速器",
+      "alternateName": [
+        "KuaiNingMeng",
+        "快柠檬"
+      ],
+      "url": "https://kuainingmengjiasuqi.com.cn/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kuainingmengjiasuqi.com.cn/assets/img/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "description": "快柠檬加速器提供 IEPL/IPLC 专线游戏与网络加速，覆盖 60+ 国家地区，亚洲线路 12ms 起，支持 Windows、macOS、Android、iOS、Linux 与路由器，新用户免费试用 3 天。",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "support@kuainingmengjiasuqi.com.cn",
+        "availableLanguage": [
+          "zh-CN",
+          "en"
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kuainingmengjiasuqi.com.cn/#website",
+      "url": "https://kuainingmengjiasuqi.com.cn/",
+      "name": "快柠檬加速器",
+      "inLanguage": "zh-CN",
+      "publisher": {
+        "@id": "https://kuainingmengjiasuqi.com.cn/#org"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://kuainingmengjiasuqi.com.cn/#app",
+      "name": "快柠檬加速器客户端",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10+, macOS 12+, Android 8+, iOS 15+, Linux",
+      "url": "https://kuainingmengjiasuqi.com.cn/download.html",
+      "downloadUrl": "https://kuainingmengjiasuqi.com.cn/download.html",
+      "offers": {
+        "@type": "Offer",
+        "price": "15",
+        "priceCurrency": "CNY",
+        "category": "subscription"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "ratingCount": "2164",
+        "bestRating": "5",
+        "worstRating": "1"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kuainingmengjiasuqi.com.cn/router.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": {
+            "@id": "https://kuainingmengjiasuqi.com.cn/"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "下载客户端",
+          "item": {
+            "@id": "https://kuainingmengjiasuqi.com.cn/download.html"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "路由器配置教程",
+          "item": {
+            "@id": "https://kuainingmengjiasuqi.com.cn/router.html"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <a class="topstrip" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <span class="strip-badge">广告</span>
+    <strong>年付 5 折</strong>：IEPL 专线 12ms 起，新用户送 3 天试用
+    <span class="strip-arrow">→</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <picture>
+          <source type="image/webp" srcset="assets/img/logo-68.webp 1x, assets/img/logo-136.webp 2x">
+          <img src="assets/img/logo-68.png" alt="快柠檬加速器 Logo" width="34" height="34" decoding="async">
+        </picture>
+        <span>快柠檬加速器<span class="brand-sub">KuaiNingMeng · Lemon Boost</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="features.html">功能特性</a></li>
+          <li><a href="nodes.html">线路节点</a></li>
+          <li><a href="pricing.html">套餐价格</a></li>
+          <li><a href="download.html">下载客户端</a></li>
+          <li><a href="guide.html">使用教程</a></li>
+          <li><a href="faq.html">常见问题</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-sm" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用</a>
+      </div>
+    </div>
+  </header>
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <div class="container"><ol><li><a href="">首页</a></li><li><a href="download.html">下载客户端</a></li><li aria-current="page">路由器配置教程</li></ol></div>
+    </nav>
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow">路由器配置</span>
+        <h1>路由器 / 软路由配置教程</h1>
+        <p class="lede">让全屋设备共享加速，不需要每台设备单独装客户端。适合电视、游戏主机、智能家居等无法安装客户端的设备。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="prose">
+          <div class="note"><b>前置条件：</b>需要一台支持插件扩展的路由器（OpenWrt、爱快、群晖 Docker 等），以及一个有效订阅。普通运营商光猫无法配置，需要额外接一台路由器。</div>
+
+          <h2>方案一：OpenWrt + Clash（推荐）</h2>
+          <p>适用于大多数刷了 OpenWrt 的路由器，性能足够，配置灵活。以下步骤以 OpenClash 插件为例：</p>
+          <ol>
+            <li>登录 OpenWrt 管理后台，进入「系统 → 软件包」，确认已安装 OpenClash 或 Clash 内核。</li>
+            <li>在「服务 → OpenClash → 配置文件订阅」中，粘贴你的订阅地址，点击「添加」。</li>
+            <li>点击「更新配置」，等待节点列表拉取完成。</li>
+            <li>在「运行模式」中选择「规则模式」（推荐）或「全局模式」。</li>
+            <li>点击「启动」，并在「覆写设置」中开启 DNS 劫持，让局域网设备自动走代理。</li>
+          </ol>
+          <pre><code># OpenWrt 命令行方式（可选）
+opkg update
+opkg install luci-app-openclash
+
+# 手动放置订阅配置
+mkdir -p /etc/openclash/config
+wget -O /etc/openclash/config/knm.yaml "你的订阅地址"
+/etc/init.d/openclash restart</code></pre>
+
+      <aside class="ad-rail" aria-label="推广信息">
+        <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+          <picture>
+            <source type="image/webp" srcset="assets/img/ad-banner-sm.webp 1x, assets/img/ad-banner-sm@2x.webp 2x">
+            <img src="assets/img/ad-banner-sm.png" alt="IEPL 专线加速器推广" width="280" height="70" loading="lazy" decoding="async">
+          </picture>
+          <span class="rail-text">
+            <strong>高速专线 · 晚高峰不卡</strong>
+            <span>IEPL / IPLC 自建线路，4K 流媒体与游戏联机一条线路全搞定</span>
+          </span>
+        </a>
+      </aside>
+
+          <h2>方案二：爱快 / iKuai 软路由</h2>
+          <ol>
+            <li>在「应用工具 → 插件市场」安装支持 Clash 内核的插件。</li>
+            <li>导入订阅地址，选择需要加速的 LAN 网段。</li>
+            <li>在「流控分流」中设置策略路由，把目标流量指向代理网关。</li>
+            <li>保存并启用规则，局域网设备无需任何配置即可生效。</li>
+          </ol>
+
+          <h2>方案三：群晖 / NAS Docker</h2>
+          <p>NAS 常年在线，适合作为家庭网络的常驻代理节点：</p>
+          <pre><code>docker run -d \
+  --name clash \
+  --restart unless-stopped \
+  -p 7890:7890 -p 7891:7891 -p 9090:9090 \
+  -v /volume1/docker/clash:/root/.config/clash \
+  dreamacro/clash:latest</code></pre>
+          <p>把订阅配置文件放到挂载目录下的 <code>config.yaml</code>，然后在路由器上把网关指向 NAS 的 7890 端口。</p>
+
+          <h2>分流策略建议</h2>
+          <ul>
+            <li><strong>游戏主机</strong>（PS5 / Xbox / Switch）：单独走低延迟专线节点，避免与其他流量抢占。</li>
+            <li><strong>电视盒子</strong>：走流媒体分组，保证 4K 播放带宽。</li>
+            <li><strong>智能家居</strong>：保持直连，这类设备对延迟敏感且无需跨境访问。</li>
+            <li><strong>办公电脑</strong>：走稳定节点，可按需固定出口 IP。</li>
+          </ul>
+
+          <h2>性能与硬件</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">硬件级别</th><th scope="col">典型型号</th><th scope="col">可承载带宽</th><th scope="col">适合场景</th></tr></thead>
+              <tbody>
+                <tr><td>入门</td><td>MT7621 系列（如 Newifi D2）</td><td class="num">80–150 Mbps</td><td>小户型，少量设备</td></tr>
+                <tr><td>主流</td><td>MT7981 / IPQ6000（如 Redmi AX6000）</td><td class="num">300–600 Mbps</td><td>三居室，10 台设备</td></tr>
+                <tr><td>进阶</td><td>软路由 N5105 / J4125</td><td class="num">800 Mbps – 1 Gbps</td><td>全屋覆盖，多设备并发</td></tr>
+                <tr><td>高性能</td><td>N100 / i3 软路由</td><td class="num">1 Gbps 以上</td><td>大户型，4K 多路并发</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+      <aside class="ad-slot" aria-label="推广信息">
+        <div class="ad-slot-head"><span class="ad-label">广告</span><span>赞助商内容</span></div>
+        <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+          <picture>
+            <source type="image/webp" srcset="assets/img/ad-square.webp">
+            <img src="assets/img/ad-square.png" alt="加速器套餐推广" width="600" height="600" loading="lazy" decoding="async">
+          </picture>
+          <p class="ad-slot-title">月付 15 元起 · 60+ 国家地区</p>
+          <p>全平台客户端，7 天无理由退款，注册即送 3 天免费试用。</p>
+          <span class="ad-cta">立即了解 →</span>
+        </a>
+      </aside>
+
+          <h2>常见问题</h2>
+          <div class="faq">
+        <details>
+          <summary>刷了 OpenWrt 会不会失去保修？</summary>
+          <div class="faq-body"><p>会。刷机属于修改设备固件，多数厂商视为放弃保修。建议用闲置设备或专门的软路由来做，不要动主力路由器。</p></div>
+        </details>
+        <details>
+          <summary>路由器方案和客户端方案哪个更好？</summary>
+          <div class="faq-body"><p>路由器方案覆盖全屋设备，一次配置长期有效，适合电视与游戏主机；客户端方案更灵活，可以按应用分流，切换节点更方便。两者可以共存，注意别同时开导致路由环路。</p></div>
+        </details>
+        <details>
+          <summary>为什么路由器上跑不满带宽？</summary>
+          <div class="faq-body"><p>瓶颈通常在路由器 CPU：加密解密是单核密集型任务。查看 CPU 占用率，如果接近 100% 就是硬件上限，需要换更强的设备。</p></div>
+        </details>
+        <details>
+          <summary>配置错了导致全家断网怎么办？</summary>
+          <div class="faq-body"><p>先断开路由器的 WAN 口，用网线直连 LAN 口进入后台恢复配置。建议每次修改前导出配置备份，出问题直接回滚。</p></div>
+        </details>
+        <details>
+          <summary>支持 Mesh 组网吗？</summary>
+          <div class="faq-body"><p>支持，但只在主路由上配置代理即可，子节点保持桥接模式。在子节点上重复配置会导致规则冲突。</p></div>
+        </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>先在电脑上验证线路质量</h2>
+          <p>路由器配置前建议先用客户端测一遍延迟，确认线路适合你的网络环境。</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">获取客户端</a>
+            <a class="btn btn-ghost" href="nodes.html">查看节点列表</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <a class="brand" href="index.html">
+            <img src="assets/img/logo-68.png" alt="快柠檬加速器 Logo" width="34" height="34" loading="lazy" decoding="async">
+            <span>快柠檬加速器<span class="brand-sub">KuaiNingMeng · Lemon Boost</span></span>
+          </a>
+          <p>自建 IEPL / IPLC 专线的网络加速服务，覆盖 60+ 国家与地区，为游戏联机、跨境办公与流媒体提供低延迟线路。</p>
+        </div>
+        <nav class="footer-col" aria-label="产品">
+          <p class="footer-col-title">产品</p>
+          <ul>
+            <li><a href="features.html">功能特性</a></li>
+            <li><a href="nodes.html">线路节点</a></li>
+            <li><a href="pricing.html">套餐价格</a></li>
+            <li><a href="download.html">下载客户端</a></li>
+            <li><a href="compare.html">同类对比</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="支持">
+          <p class="footer-col-title">支持</p>
+          <ul>
+            <li><a href="guide.html">使用教程</a></li>
+            <li><a href="faq.html">常见问题</a></li>
+            <li><a href="troubleshooting.html">故障排查</a></li>
+            <li><a href="install-windows.html">Windows 安装</a></li>
+            <li><a href="router.html">路由器配置</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="关于">
+          <p class="footer-col-title">关于</p>
+          <ul>
+            <li><a href="about.html">关于我们</a></li>
+            <li><a href="contact.html">联系我们</a></li>
+            <li><a href="blog/index.html">技术博客</a></li>
+            <li><a href="privacy.html">隐私政策</a></li>
+            <li><a href="terms.html">服务条款</a></li>
+            <li><a href="refund.html">退款政策</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 快柠檬加速器 · kuainingmengjiasuqi.com.cn　保留所有权利</p>
+        <p>本站广告位均标注来源，广告内容由第三方提供</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="回到页面顶部">↑</button>
+
+    <aside class="corner-ad" id="corner-ad" hidden aria-label="推广位">
+      <button class="corner-close" type="button" aria-label="关闭推广位">×</button>
+      <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <picture>
+          <source type="image/webp" srcset="assets/img/ad-corner.webp">
+          <img src="assets/img/ad-corner.png" alt="专线加速器免费试用" width="320" height="320" loading="lazy" decoding="async">
+        </picture>
+        <p class="corner-title">专线免费试用</p>
+        <p class="corner-desc">3 天免费 · 无需绑卡</p>
+      </a>
+    </aside>
+
+    <div class="ad-mask" id="ad-popup" hidden aria-hidden="true">
+      <div class="popup-content" role="document" aria-label="推广信息">
+        <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+        <span class="popup-ad-label">广告</span>
+        <div class="popup-stack">
+          <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+            <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+            <picture>
+              <source type="image/webp" srcset="assets/img/ad-popup.webp 760w, assets/img/ad-popup@2x.webp 1520w" sizes="(max-width: 560px) 92vw, 368px">
+              <img class="popup-image" src="assets/img/ad-popup.png" srcset="assets/img/ad-popup.png 760w, assets/img/ad-popup@2x.png 1520w" sizes="(max-width: 560px) 92vw, 368px" data-fallback="assets/img/ad-popup.png" alt="Clash 机场推荐广告" loading="lazy" decoding="async" width="760" height="420">
+            </picture>
+          </a>
+          <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+        </div>
+      </div>
+    </div>
+    <noscript><style>.ad-mask{display:flex!important;opacity:1} .ad-mask[hidden]{display:flex}</style>
+      <style>#ad-popup .popup-content{transform:none}</style></noscript>
+
+  <script src="assets/js/ad.js" defer></script>
+</body>
+</html>

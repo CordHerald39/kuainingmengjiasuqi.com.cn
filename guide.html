@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>使用教程 - 从注册到规则分流完整流程 | 快柠檬加速器</title>
+  <meta name="description" content="快柠檬加速器使用教程：注册获取订阅、客户端连接、Clash 等第三方客户端导入、规则分流配置、多设备同步，附配置片段与操作速查表。">
+  <meta name="keywords" content="快柠檬加速器教程,Clash订阅导入,加速器怎么用,规则分流配置">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="author" content="快柠檬加速器">
+  <meta name="theme-color" content="#05100c">
+  <link rel="canonical" href="https://kuainingmengjiasuqi.com.cn/guide.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://kuainingmengjiasuqi.com.cn/guide.html">
+  <link rel="alternate" hreflang="x-default" href="https://kuainingmengjiasuqi.com.cn/guide.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="快柠檬加速器">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="使用教程 - 从注册到规则分流完整流程 | 快柠檬加速器">
+  <meta property="og:description" content="快柠檬加速器使用教程：注册获取订阅、客户端连接、Clash 等第三方客户端导入、规则分流配置、多设备同步，附配置片段与操作速查表。">
+  <meta property="og:url" content="https://kuainingmengjiasuqi.com.cn/guide.html">
+  <meta property="og:image" content="https://kuainingmengjiasuqi.com.cn/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="快柠檬加速器 - IEPL 专线 12ms 起 · 全平台一键加速">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="使用教程 - 从注册到规则分流完整流程 | 快柠檬加速器">
+  <meta name="twitter:description" content="快柠檬加速器使用教程：注册获取订阅、客户端连接、Clash 等第三方客户端导入、规则分流配置、多设备同步，附配置片段与操作速查表。">
+  <meta name="twitter:image" content="https://kuainingmengjiasuqi.com.cn/assets/img/og-cover.png">
+
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://kuainingmengjiasuqi.com.cn/#org",
+      "name": "快柠檬加速器",
+      "alternateName": [
+        "KuaiNingMeng",
+        "快柠檬"
+      ],
+      "url": "https://kuainingmengjiasuqi.com.cn/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kuainingmengjiasuqi.com.cn/assets/img/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "description": "快柠檬加速器提供 IEPL/IPLC 专线游戏与网络加速，覆盖 60+ 国家地区，亚洲线路 12ms 起，支持 Windows、macOS、Android、iOS、Linux 与路由器，新用户免费试用 3 天。",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "support@kuainingmengjiasuqi.com.cn",
+        "availableLanguage": [
+          "zh-CN",
+          "en"
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kuainingmengjiasuqi.com.cn/#website",
+      "url": "https://kuainingmengjiasuqi.com.cn/",
+      "name": "快柠檬加速器",
+      "inLanguage": "zh-CN",
+      "publisher": {
+        "@id": "https://kuainingmengjiasuqi.com.cn/#org"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://kuainingmengjiasuqi.com.cn/#app",
+      "name": "快柠檬加速器客户端",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10+, macOS 12+, Android 8+, iOS 15+, Linux",
+      "url": "https://kuainingmengjiasuqi.com.cn/download.html",
+      "downloadUrl": "https://kuainingmengjiasuqi.com.cn/download.html",
+      "offers": {
+        "@type": "Offer",
+        "price": "15",
+        "priceCurrency": "CNY",
+        "category": "subscription"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "ratingCount": "2164",
+        "bestRating": "5",
+        "worstRating": "1"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kuainingmengjiasuqi.com.cn/guide.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": {
+            "@id": "https://kuainingmengjiasuqi.com.cn/"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "使用教程",
+          "item": {
+            "@id": "https://kuainingmengjiasuqi.com.cn/guide.html"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <a class="topstrip" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <span class="strip-badge">广告</span>
+    <strong>年付 5 折</strong>：IEPL 专线 12ms 起，新用户送 3 天试用
+    <span class="strip-arrow">→</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <picture>
+          <source type="image/webp" srcset="assets/img/logo-68.webp 1x, assets/img/logo-136.webp 2x">
+          <img src="assets/img/logo-68.png" alt="快柠檬加速器 Logo" width="34" height="34" decoding="async">
+        </picture>
+        <span>快柠檬加速器<span class="brand-sub">KuaiNingMeng · Lemon Boost</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="features.html">功能特性</a></li>
+          <li><a href="nodes.html">线路节点</a></li>
+          <li><a href="pricing.html">套餐价格</a></li>
+          <li><a href="download.html">下载客户端</a></li>
+          <li><a href="guide.html" aria-current="page">使用教程</a></li>
+          <li><a href="faq.html">常见问题</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-sm" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用</a>
+      </div>
+    </div>
+  </header>
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <div class="container"><ol><li><a href="">首页</a></li><li aria-current="page">使用教程</li></ol></div>
+    </nav>
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow">使用教程</span>
+        <h1>快柠檬加速器使用教程</h1>
+        <p class="lede">从注册到连接，从订阅导入到规则分流，本页覆盖绝大多数使用场景。遇到问题可先看<a href="troubleshooting.html">故障排查</a>。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="prose">
+          <h2 id="s1">一、注册与获取订阅</h2>
+          <p>打开<a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">注册页面</a>，使用邮箱或手机号完成注册。注册后系统会自动分配 3 天免费试用额度，无需绑定支付方式。</p>
+          <p>登录用户中心后，在「我的订阅」页面可以看到两类信息：</p>
+          <ul>
+            <li><strong>订阅地址</strong>：一条形如 <code>https://你的域名/api/v1/client/subscribe?token=***</code> 的链接，可直接粘贴到 Clash、Shadowrocket、v2rayN 等客户端。</li>
+            <li><strong>节点配置</strong>：单节点导入用的链接或二维码，适合只需要固定一条线路的场景。</li>
+          </ul>
+          <div class="note"><b>提示：</b>订阅地址等同于账号凭证，请勿公开分享。若怀疑泄露，可在用户中心一键重置 Token，旧地址立即失效。</div>
+
+      <aside class="ad-rail" aria-label="推广信息">
+        <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+          <picture>
+            <source type="image/webp" srcset="assets/img/ad-banner-sm.webp 1x, assets/img/ad-banner-sm@2x.webp 2x">
+            <img src="assets/img/ad-banner-sm.png" alt="IEPL 专线加速器推广" width="280" height="70" loading="lazy" decoding="async">
+          </picture>
+          <span class="rail-text">
+            <strong>高速专线 · 晚高峰不卡</strong>
+            <span>IEPL / IPLC 自建线路，4K 流媒体与游戏联机一条线路全搞定</span>
+          </span>
+        </a>
+      </aside>
+
+          <h2 id="s2">二、客户端连接（推荐方式）</h2>
+          <p>对于绝大多数用户，直接使用官方客户端是最省事的方式，不需要手动配置任何参数：</p>
+          <ol>
+            <li>在<a href="download.html">下载页</a>选择对应系统的安装包并安装。</li>
+            <li>打开客户端，使用注册的账号登录。</li>
+            <li>客户端会自动拉取订阅、测速并排序节点。</li>
+            <li>点击「一键加速」或选择一个节点后点击连接。</li>
+          </ol>
+          <p>连接成功后，客户端顶部会显示当前节点、实时延迟与上下行速率。</p>
+
+          <h2 id="s3">三、第三方客户端导入（Clash 等）</h2>
+          <p>如果你更习惯用 Clash Verge、Clash for Windows、ClashX、Shadowrocket 等第三方客户端，按下面步骤导入订阅：</p>
+          <ol>
+            <li>复制用户中心的订阅地址。</li>
+            <li>打开第三方客户端，找到「配置 / Profiles」页面。</li>
+            <li>粘贴订阅地址并保存，客户端会自动下载节点列表。</li>
+            <li>在「代理 / Proxies」里选择节点，或使用「规则 / Rule」模式由客户端自动分流。</li>
+          </ol>
+          <pre><code># Clash 配置文件关键片段示例
+port: 7890
+socks-port: 7891
+allow-lan: false
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:9090
+
+proxy-providers:
+  kuainingmeng:
+    type: http
+    url: "你的订阅地址"
+    interval: 3600
+    path: ./providers/knm.yaml
+    health-check:
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 300</code></pre>
+
+          <h2 id="s4">四、规则分流怎么配</h2>
+          <p>分流规则决定哪些流量走代理、哪些直连。快柠檬的订阅默认已经内置了一套可用规则，通常无需修改。如果你要自定义：</p>
+          <ul>
+            <li><strong>国内直连</strong>：把 <code>geoip:cn</code> 与常见国内域名加入 DIRECT。</li>
+            <li><strong>流媒体分流</strong>：把影音平台域名指向流媒体分组，避免影响其他流量。</li>
+            <li><strong>游戏分流</strong>：游戏通常走 UDP，需要在规则里保留对应端口段，并选择低延迟专线节点。</li>
+            <li><strong>广告拦截</strong>：把常见广告域名指向 REJECT。</li>
+          </ul>
+
+          <h2 id="s5">五、多设备与订阅同步</h2>
+          <p>同一账号可以在多台设备登录，设备数上限取决于套餐等级。所有设备共用同一个订阅地址，节点变更会自动同步，无需重复配置。</p>
+          <p>若需要在路由器上让全屋设备共享加速，参考<a href="router.html">路由器配置教程</a>。</p>
+
+      <aside class="ad-slot" aria-label="推广信息">
+        <div class="ad-slot-head"><span class="ad-label">广告</span><span>赞助商内容</span></div>
+        <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+          <picture>
+            <source type="image/webp" srcset="assets/img/ad-square.webp">
+            <img src="assets/img/ad-square.png" alt="加速器套餐推广" width="600" height="600" loading="lazy" decoding="async">
+          </picture>
+          <p class="ad-slot-title">月付 15 元起 · 60+ 国家地区</p>
+          <p>全平台客户端，7 天无理由退款，注册即送 3 天免费试用。</p>
+          <span class="ad-cta">立即了解 →</span>
+        </a>
+      </aside>
+
+          <h2 id="s6">六、常见操作速查</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">我想做</th><th scope="col">操作位置</th></tr></thead>
+              <tbody>
+                <tr><td>切换节点</td><td>客户端主界面节点列表 / 第三方客户端 Proxies 页</td></tr>
+                <tr><td>查看剩余流量</td><td>用户中心首页，或客户端底部状态栏</td></tr>
+                <tr><td>重置订阅 Token</td><td>用户中心 → 我的订阅 → 重置 Token</td></tr>
+                <tr><td>升级套餐</td><td>用户中心 → 套餐管理 → 升级</td></tr>
+                <tr><td>申请退款</td><td>用户中心 → 工单 → 申请退款（7 天内）</td></tr>
+                <tr><td>修改密码</td><td>用户中心 → 账号设置 → 安全</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>边看边试更直观</h2>
+          <p>注册后先跑一遍上面的流程，3 天免费试用足够完成全部配置。</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用 3 天</a>
+            <a class="btn btn-ghost" href="pricing.html">查看套餐价格</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <a class="brand" href="index.html">
+            <img src="assets/img/logo-68.png" alt="快柠檬加速器 Logo" width="34" height="34" loading="lazy" decoding="async">
+            <span>快柠檬加速器<span class="brand-sub">KuaiNingMeng · Lemon Boost</span></span>
+          </a>
+          <p>自建 IEPL / IPLC 专线的网络加速服务，覆盖 60+ 国家与地区，为游戏联机、跨境办公与流媒体提供低延迟线路。</p>
+        </div>
+        <nav class="footer-col" aria-label="产品">
+          <p class="footer-col-title">产品</p>
+          <ul>
+            <li><a href="features.html">功能特性</a></li>
+            <li><a href="nodes.html">线路节点</a></li>
+            <li><a href="pricing.html">套餐价格</a></li>
+            <li><a href="download.html">下载客户端</a></li>
+            <li><a href="compare.html">同类对比</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="支持">
+          <p class="footer-col-title">支持</p>
+          <ul>
+            <li><a href="guide.html">使用教程</a></li>
+            <li><a href="faq.html">常见问题</a></li>
+            <li><a href="troubleshooting.html">故障排查</a></li>
+            <li><a href="install-windows.html">Windows 安装</a></li>
+            <li><a href="router.html">路由器配置</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="关于">
+          <p class="footer-col-title">关于</p>
+          <ul>
+            <li><a href="about.html">关于我们</a></li>
+            <li><a href="contact.html">联系我们</a></li>
+            <li><a href="blog/index.html">技术博客</a></li>
+            <li><a href="privacy.html">隐私政策</a></li>
+            <li><a href="terms.html">服务条款</a></li>
+            <li><a href="refund.html">退款政策</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 快柠檬加速器 · kuainingmengjiasuqi.com.cn　保留所有权利</p>
+        <p>本站广告位均标注来源，广告内容由第三方提供</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="回到页面顶部">↑</button>
+
+    <aside class="corner-ad" id="corner-ad" hidden aria-label="推广位">
+      <button class="corner-close" type="button" aria-label="关闭推广位">×</button>
+      <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <picture>
+          <source type="image/webp" srcset="assets/img/ad-corner.webp">
+          <img src="assets/img/ad-corner.png" alt="专线加速器免费试用" width="320" height="320" loading="lazy" decoding="async">
+        </picture>
+        <p class="corner-title">专线免费试用</p>
+        <p class="corner-desc">3 天免费 · 无需绑卡</p>
+      </a>
+    </aside>
+
+    <div class="ad-mask" id="ad-popup" hidden aria-hidden="true">
+      <div class="popup-content" role="document" aria-label="推广信息">
+        <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+        <span class="popup-ad-label">广告</span>
+        <div class="popup-stack">
+          <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+            <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+            <picture>
+              <source type="image/webp" srcset="assets/img/ad-popup.webp 760w, assets/img/ad-popup@2x.webp 1520w" sizes="(max-width: 560px) 92vw, 368px">
+              <img class="popup-image" src="assets/img/ad-popup.png" srcset="assets/img/ad-popup.png 760w, assets/img/ad-popup@2x.png 1520w" sizes="(max-width: 560px) 92vw, 368px" data-fallback="assets/img/ad-popup.png" alt="Clash 机场推荐广告" loading="lazy" decoding="async" width="760" height="420">
+            </picture>
+          </a>
+          <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+        </div>
+      </div>
+    </div>
+    <noscript><style>.ad-mask{display:flex!important;opacity:1} .ad-mask[hidden]{display:flex}</style>
+      <style>#ad-popup .popup-content{transform:none}</style></noscript>
+
+  <script src="assets/js/ad.js" defer></script>
+</body>
+</html>
